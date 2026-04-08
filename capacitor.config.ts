@@ -6,34 +6,34 @@ const config: CapacitorConfig = {
   webDir: 'www',
 
   server: {
-    url: 'https://erp-globaltrade.com/Auth/SelectCompany',
+    url: 'https://unorientally-unfulfilled-arturo.ngrok-free.dev/Auth/MobileSplash',
     allowNavigation: [
       'erp-globaltrade.com',
       '*.erp-globaltrade.com',
+      '*.ngrok-free.dev',
+      '*.ngrok-free.app',
     ],
     cleartext: true,
   },
 
   android: {
-    backgroundColor: '#1976d2',
+    backgroundColor: '#ffffff',
   },
 
   plugins: {
     SplashScreen: {
-      launchAutoHide: true,
-      launchShowDuration: 2000,
-      backgroundColor: '#1976d2',
+      launchAutoHide: false,
+      launchShowDuration: 0,
+      backgroundColor: '#ffffff',
       androidScaleType: 'CENTER_CROP',
-      showSpinner: true,
-      spinnerColor: '#ffffff',
+      showSpinner: false,
     },
     StatusBar: {
-      style: 'LIGHT',
-      backgroundColor: '#00000000',
-      overlaysWebView: true,
+      style: 'DARK',
+      backgroundColor: '#ffffff',
+      overlaysWebView: false,
     },
   },
 };
 
 export default config;
-
