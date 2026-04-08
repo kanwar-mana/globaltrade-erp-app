@@ -9,11 +9,16 @@ workflows:
         XCODE_WORKSPACE: "ios/App/App.xcworkspace"
         XCODE_SCHEME: "App"
         BUNDLE_ID: "com.globaltrade.erp"
-      node: 20
+      node: v20.11.0
       xcode: latest
       cocoapods: default
     
     scripts:
+      - name: Verify Node version
+        script: |
+          echo "Node version: $(node --version)"
+          echo "NPM version: $(npm --version)"
+      
       - name: Install dependencies
         script: |
           npm install
