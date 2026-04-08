@@ -5,12 +5,10 @@ workflows:
     instance_type: mac_mini_m2
     
     environment:
-      ios_signing:
-        distribution_type: app_store
-        bundle_identifier: com.globaltrade.erp
       vars:
         XCODE_WORKSPACE: "ios/App/App.xcworkspace"
         XCODE_SCHEME: "App"
+        BUNDLE_ID: "com.globaltrade.erp"
       node: 20
       xcode: latest
       cocoapods: default
@@ -40,7 +38,7 @@ workflows:
       
       - name: Fetch signing files
         script: |
-          app-store-connect fetch-signing-files "com.globaltrade.erp" \
+          app-store-connect fetch-signing-files "$BUNDLE_ID" \
             --type IOS_APP_STORE \
             --create
       
