@@ -6,12 +6,10 @@ const config: CapacitorConfig = {
   webDir: 'www',
 
   server: {
-    url: 'https://unorientally-unfulfilled-arturo.ngrok-free.dev/Auth/MobileSplash',
+    url: 'https://erp-globaltrade.com/Auth/MobileSplash',
     allowNavigation: [
       'erp-globaltrade.com',
       '*.erp-globaltrade.com',
-      '*.ngrok-free.dev',
-      '*.ngrok-free.app',
     ],
     cleartext: true,
   },
