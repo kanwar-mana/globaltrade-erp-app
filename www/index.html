@@ -53,16 +53,39 @@
       <span class="erp">ERP</span>
     </div>
   </div>
-  <script>
-    // After all animations done, stay visible for a moment, then fade out together
-    setTimeout(function() {
-      document.getElementById('s').classList.add('out');
-    }, 3500);
+<script>
+  // Status bar init — runs after Capacitor bridge loads
+  document.addEventListener('deviceready', function() {
+    if (window.Capacitor && window.Capacitor.isNativePlatform()) {
+      window.Capacitor.Plugins.StatusBar.setOverlaysWebView({ overlay: false });
+      window.Capacitor.Plugins.StatusBar.setBackgroundColor({ color: '#176CC4' });
+      window.Capacitor.Plugins.StatusBar.setStyle({ style: 'DARK' });
+      window.Capacitor.Plugins.StatusBar.show();
+    }
+  });
 
-    // Redirect after fade completes
+  // Also try on window load as fallback
+  window.addEventListener('load', function() {
     setTimeout(function() {
-      window.location.href = 'https://erp-globaltrade.com';
-    }, 4000);
-  </script>
+      if (window.Capacitor && window.Capacitor.isNativePlatform()) {
+        window.Capacitor.Plugins.StatusBar.setOverlaysWebView({ overlay: false })
+          .catch(function(e) { console.warn(e); });
+        window.Capacitor.Plugins.StatusBar.setBackgroundColor({ color: '#176CC4' })
+          .catch(function(e) { console.warn(e); });
+        window.Capacitor.Plugins.StatusBar.setStyle({ style: 'DARK' })
+          .catch(function(e) { console.warn(e); });
+      }
+    }, 300);
+  });
+
+  // Splash animation and redirect
+  setTimeout(function() {
+    document.getElementById('s').classList.add('out');
+  }, 3500);
+
+  setTimeout(function() {
+    window.location.href = 'https://erp-globaltrade.com';
+  }, 4000);
+</script>
 </body>
 </html>

@@ -6,7 +6,6 @@ const config: CapacitorConfig = {
   webDir: 'www',
 
   server: {
-    url: 'https://erp-globaltrade.com/Auth/MobileSplash',
     allowNavigation: [
       'erp-globaltrade.com',
       '*.erp-globaltrade.com',
