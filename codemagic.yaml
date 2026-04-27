@@ -43,6 +43,11 @@ workflows:
       
       - name: Build iOS app
         script: |
+          # Automatically bump build number to match Codemagic run
+          cd ios/App
+          agvtool new-version -all $BUILD_NUMBER
+          cd ../..
+          
           # Automatically generate missing Xcode schemes in CI if not committed in git
           gem install xcodeproj
           ruby -e "require 'xcodeproj'; xcproj = Xcodeproj::Project.open('$XCODE_PROJECT'); xcproj.recreate_user_schemes; xcproj.save"
