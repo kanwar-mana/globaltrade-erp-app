@@ -11,7 +11,7 @@ workflows:
         distribution_type: app_store
         bundle_identifier: com.globaltrade.erp
       vars:
-        XCODE_PROJECT: "ios/App/App.xcodeproj"
+        XCODE_WORKSPACE: "ios/App/App.xcworkspace"
         XCODE_SCHEME: "App"
         BUNDLE_ID: "com.globaltrade.erp"
       node: v22
@@ -44,7 +44,7 @@ workflows:
       - name: Build iOS app
         script: |
           xcode-project build-ipa \
-            --project "$XCODE_PROJECT" \
+            --workspace "$XCODE_WORKSPACE" \
             --scheme "$XCODE_SCHEME"
     
     artifacts:
