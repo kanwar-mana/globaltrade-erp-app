@@ -47,5 +47,20 @@
 	</array>
 	<key>UIViewControllerBasedStatusBarAppearance</key>
 	<true/>
+	<!-- Camera permission — required for AI Document Scanner -->
+<key>NSCameraUsageDescription</key>
+<string>GlobalTrade ERP uses the camera to scan and capture documents for AI-powered data extraction in the Document Scanner module.</string>
+
+<!-- Photo library read permission -->
+<key>NSPhotoLibraryUsageDescription</key>
+<string>GlobalTrade ERP accesses your photo library to select images for document scanning and AI data extraction.</string>
+
+<!-- Photo library save permission -->
+<key>NSPhotoLibraryAddUsageDescription</key>
+<string>GlobalTrade ERP saves scanned documents to your photo library for record keeping.</string>
+
+<!-- File access permission -->
+<key>NSDocumentsFolderUsageDescription</key>
+<string>GlobalTrade ERP accesses files to import documents for AI-powered scanning and data extraction.</string>
 </dict>
 </plist>
